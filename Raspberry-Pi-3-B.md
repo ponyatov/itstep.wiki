@@ -1,4 +1,4 @@
-## Raspberry Pi 3 B
+## [[Raspberry Pi]] 3 B
 
 ![](rpi3b.jpg)
 
