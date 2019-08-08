@@ -86,6 +86,23 @@ CONFIG_KERNEL_BUILD_DOMAIN="nomail.com"
 
 # включаем пакетную систему и веб-интерфейс
 
+CONFIG_PACKAGE_opkg=y
+CONFIG_PACKAGE_uci=y
+
+# несколько пакетов для примера
+
+CONFIG_PACKAGE_gdbserver=m
+CONFIG_PACKAGE_binutils=m
+
+# поддержку WiFi вкомпиливаем в основную систему, а не в пакетах
+# т.е. без сети пакеты не поставить
+
+CONFIG_PACKAGE_wireless-tools=y
+CONFIG_PACKAGE_kmod-rt2800-soc=y
+CONFIG_PACKAGE_wpa-cli=y
+CONFIG_PACKAGE_wpa-supplicant=y
+CONFIG_PACKAGE_wpad-mini=y
+CONFIG_PACKAGE_iwinfo=y
 
 ```
 
