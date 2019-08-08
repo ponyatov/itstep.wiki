@@ -1,5 +1,15 @@
 ## Buildroot
 
+### установка для текущего проекта
+
+```make:Makefile
+BR_VER = 2019.02.4
+BR     = buildroot-$(BR_VER)
+BR_GZ  = $(BR).tar.gz
+
+
+```
+
 ### типичные ошибки
 
 * не выключайте [[squashfs]], 
