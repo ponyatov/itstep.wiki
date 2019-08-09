@@ -113,3 +113,5 @@ project$ cd openwrt
 openwrt$ make menuconfig
 openwrt$ make
 ```
+
+[[openwrt/Makefile]]
