@@ -53,7 +53,7 @@
   * [[Игровая консоль]] из [[Raspberry Pi]]
 * [[Linux]]
   * [[администрирование рабочей станции /Debian/]]
-  * [[встраиваемый embedded Linux]]
+  * [[встраиваемый embedded Linux|embedded Linux]]
     * [[собираем собственную Linux-систему]]
       * [[Buildroot]]
     * [[OpenWrt]]
