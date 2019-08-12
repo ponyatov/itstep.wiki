@@ -72,3 +72,13 @@ source "$BR2_EXTERNAL_VENDOR_PATH/package/package2/Config.in"
 ```
 include $(sort $(wildcard $(BR2_EXTERNAL_VENDOR_PATH)/package/*/*.mk))
 ```
+
+#### каталог `configs/`
+
+One can store Buildroot defconfigs, allow them to be loaded with the
+normal `make <name>_defconfig` command.
+
+#### каталог `provides/`
+
+Для некоторых пакетов Buildroot предоставляет выбор между двумя (или более) вариантами пакетов-аналогов. Например, можно выбрать либо `libjpeg` или `jpeg-turbo`, либо другой выбор -- между `openssl` или `libressl`. Наконец, есть возможность выбрать один из известных, предварительно сконфигурированных наборов компиляторов или стандартных системных библиотек.
+
