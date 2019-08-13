@@ -88,4 +88,7 @@
   * [[Python]]
   * [[платформа .NET и язык C#]] /cert/
   * [[Java]]
+  * [[Prolog]]
+  * [[Smalltalk]]
+
 
