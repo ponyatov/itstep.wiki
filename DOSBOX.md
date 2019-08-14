@@ -10,5 +10,12 @@
 * https://ru.wikihow.com/использовать-DOSBox
 * https://www.old-games.ru/wiki/Dosbox.conf
 
-### `/game/wolf3d`
+### `/game/wolf3d/dosbox.conf`
+```
+```
+
+запуск
+```
+$ cd /game/wolf3d ; dosbox -conf dosbox.conf
+```
 
