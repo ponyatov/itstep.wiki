@@ -34,3 +34,4 @@ $(GZ)/$(BR_GZ):
 
 ### [[расширение Buildroot]]
 
+* [пользовательские пакеты](http://buildroot.uclibc.org/downloads/manual/manual.html#adding-packages)
