@@ -35,3 +35,4 @@ $(GZ)/$(BR_GZ):
 ### [[расширение Buildroot]]
 
 * [пользовательские пакеты](http://buildroot.uclibc.org/downloads/manual/manual.html#adding-packages)
+* [полностью кастомный пакет](https://github.com/jrspruitt/OpenLF-Buildroot/blob/master/docs/manual/adding-packages-handwritten.txt)
