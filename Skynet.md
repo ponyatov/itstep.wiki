@@ -1,10 +1,12 @@
 # Skynet
 
-https://qr.ae/TWrO0g
-
 ### Which programming language will be best for making Skynet, and why?
+https://qr.ae/TWrO0g
+### Какой язык программирования лучше всего подойдет для создания Skynet и почему?
 
-Skynet definitely needs a computation model targets on AI applications. Last 50 years both Lisp and Prolog were observed as production-ready languages and abstract machines. But the results were shown are very modest.
+Для Skynet определенно необходима модель вычислений, специально предназначения для приложений ИИ (искусственного интеллекта). Последние 50 лет для таких задач [[Lisp]] и [[Prolog]] рассматривались как готовые к использованию языки и абстрактные машины. Но они показали очень скромные результаты.
+
+Я думаю, что первое, что мы должны добавить в современную разработку программного обеспечения, -- это инструменты, предназначенные для [[представления знаний и логического вывода на них|KRR]]. Я чувствую недостаток таких инструментов в повседневной работе (во встроенной разработке), когда не могу описать свои идеи на популярных языках программирования, потому что в этих языках нет средств, позволяющих мне описать концепции программного обеспечения, которое я делаю.
 
 I think that the first thing we must see in modern software development is tools targets on knowledge representation and reasoning. I feel the lack of such tools in everyday work (in embedded development) when I can't describe my ideas in mainstream programming languages because there are no features which allow me to describe concepts of the software I make.
 
