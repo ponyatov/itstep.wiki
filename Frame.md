@@ -17,30 +17,48 @@ class Frame:
         self.nest = []
         # счетчик ссылок для системы автоматического управления памятью (см. сборщик мусора)
         self.ref  = 0
-
+```
+### текстовый дамп: только короткий заголовок и полный (в виде дерева)
+```python
+    # callback для print, вызывается автоматически в т.ч. в выражениях '%s' % frame
     def __repr__(self):
         return self.dump()
+
+    # полный дамп в виде дерева
     def dump(self,depth=0,prefix=''):
+        # начало секции текста: заголовок сдвинутый табуляциями на глубину вложенности поддерева
         tree = self._pad(depth) + self.head(prefix)
+        # проверка на рекурсивность структуры
         if not depth: Frame._dumped = []
+        # если текущий фрейм уже сдампили раньше, внутренности не показываем _/
         if self in Frame._dumped: return tree + ' _/'
         else: Frame._dumped.append(self)
+        # дамп слотов: каждый слот выводим в форме <имя> = <содержимое связанного слота...>
         for i in self.slot:
             tree += self.slot[i].dump(depth+1,prefix=i+' = ')
+        # дамп вложенных слотов (рекурсивно)
         for j in self.nest:
             tree += j.dump(depth+1)
+        # возвращаем строку полученного дампа
         return tree
+
+    # короткий дамп фрейма: только заголовок, уникальный id, и счетчик ссылок
     def head(self,prefix=''):
         return '%s<%s:%s> @%x #%i' % \
             (prefix,self.type,self._val(),id(self),self.ref)
+
+    # private: отбивка переводом строки и табуляциями (для дампа деревом)
     def _pad(self,depth):
         return '\n' + '\t' * depth
+    # private: представление значения в виде строки для дампа (возможны варианты)
     def _val(self):
         return str(self.val)
-    
+```
+```python    
     def _use(self): self.ref += 1
     def _free(self): self.ref -= 1
-    
+```
+```python    
     def __getitem__(self,key):
         return self.slot[key]
     def __setitem__(self,key,that):
@@ -49,7 +67,8 @@ class Frame:
         self[that.val] = that ; return self
     def __floordiv__(self,that):
         return self.push(that)
-    
+```
+```python    
     def push(self,that):
         self.nest.append(that) ; that._use() ; return self
 ```
