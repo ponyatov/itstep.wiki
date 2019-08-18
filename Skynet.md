@@ -18,7 +18,7 @@ https://qr.ae/TWrO0g
 
 Вся модель представления знаний потроена как направленный [[граф]] объектов, наследованных от базового класса [[Frame]]:
 
-```
+```python
 class Frame:
     def __init__(self,V):
         self.type = self.__class__.__name__.lower()
@@ -64,7 +64,7 @@ class Frame:
 * **nest** значит вложенный (nested): я добавил это поле так как оно **необходимо для хранения любых упорядоченных данных**, including branches of AST parsing trees (see any computer language design tutorial)
 * **ref** это счетчик ссылок, который необходим для управления динамической памятью, если ваш язык реализации не поддерживает [[автоматическую память]] (например [[С++|Cpp]])
 
-```
+```python
 hello = Frame('hello') ; hello // hello ; hello << hello
 print(hello)
 ```
