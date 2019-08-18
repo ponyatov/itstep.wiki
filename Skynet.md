@@ -69,16 +69,17 @@ hello = Frame('hello') ; hello // hello ; hello << hello
 print(hello)
 ```
 
-As you see, this is not a programming language, but the universal form of data builds and runs over any existing programming environment, say Python. This data structure can be executed by an interpreter, so I called this model as EDS: Executable Data Structure.
+Как видите, _это не язык программирования, а универсальная форма данных_, которая формируется и работает в любой существующей среде программирования, скажем, [[Python]]. Эта структура данных может быть выполнена интерпретатором, поэтому я назвал эту модель [[EDS: Исполняемая структура данных|EDS]].
 
-This KR&R structure is native for any programming language/environment, notably simple to process, and easy to read for human ever in a text tree dump form:
+Такая [[KRR]]-структура является родной для любого языка / среды программирования, она проста в обработке, и легко читаема человеком даже в виде текстового дампа (дерево):
 ```
 <frame:hello> @7f1569ddec88
 	hello = <frame:hello> @7f1569ddec88 _/
 	<frame:hello> @7f1569ddec88 _/
 ```
-I will not write the tutorial here (ask me if you want it in Quora pages), here I must justify the model used for the question topic. This Marvin Minsky's frame model extended with ordering
 
-is uniform, and
-targeted primarily for semantic AI implementation and knowledge representation and reasoning.
-Your data structure can transform other data structure, and do it on itself, so metaprogramming is the first-class method. Depending on how you implement your EDS interpreter, you are not limited only with imperative programming paradigm. It will be much much powerful with structural pattern matching, and Prolog-like unification (see YeldProlog mentioned above).
+Я не буду писать здесь учебник (на самом деле буду, если вам это интересно), но я должен обосновать модель, предлагаемую как ответ на тему вопроса на Quora. Эта фреймовая модель Марвина Мински расширена упорядочением
+* она [[униформна|uniform]], и
+* нацелена прежде всего на реализацию систем [[семантического ИИ|семантический ИИ]] и [[KRR]].
+
+Ваша [[EDS]]-структура данных может трансформировать другую структуру, и даже саму себя, так что [[метапрограммирование]] является одном из основых методов. В зависимости от того, как вы реализуете ваш [[EDS-интерпретатор]], вы не ограничены только парадигмой [[императивного программирования|императивное программирование]]. Система программирования будет намного мощнее со [[структурным сопоставлением шаблонов|сопоставление шаблонов]], и Prolog-подобной [[унификацией|унификация]] (см. YeldProlog выше).
