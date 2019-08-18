@@ -1,0 +1,56 @@
+# Frame (фрейм)
+
+https://github.com/ponyatov/itstep/wiki/Skynet
+
+```
+class Frame:
+    def __init__(self,V):
+        self.type = self.__class__.__name__.lower()
+        self.val  = V
+        self.slot = {}
+        self.nest = []
+        self.ref  = 0
+    def __repr__(self):
+        return self.dump()
+    def dump(self,depth=0,prefix=''):
+        tree = self._pad(depth) + self.head(prefix)
+        if not depth: Frame._dumped = []
+        if self in Frame._dumped: return tree + ' _/'
+        else: Frame._dumped.append(self)
+        for i in self.slot:
+            tree += self.slot[i].dump(depth+1,prefix=i+' = ')
+        for j in self.nest:
+            tree += j.dump(depth+1)
+        return tree
+    def head(self,prefix=''):
+        return '%s<%s:%s> @%x #%i' % \
+            (prefix,self.type,self._val(),id(self),self.ref)
+    def _pad(self,depth):
+        return '\n' + '\t' * depth
+    def _val(self):
+        return str(self.val)
+    
+    def _use(self): self.ref += 1
+    def _free(self): self.ref -= 1
+    
+    def __getitem__(self,key):
+        return self.slot[key]
+    def __setitem__(self,key,that):
+        self.slot[key] = that ; that._use() ; return self
+    def __lshift__(self,that):
+        self[that.val] = that ; return self
+    def __floordiv__(self,that):
+        return self.push(that)
+    
+    def push(self,that):
+        self.nest.append(that) ; that._use() ; return self
+```
+```
+hello = Frame('hello') ; hello // hello ; hello << hello
+print(hello)
+```
+```
+<frame:hello> @7f1569ddec88
+	hello = <frame:hello> @7f1569ddec88 _/
+	<frame:hello> @7f1569ddec88 _/
+```
