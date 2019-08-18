@@ -18,6 +18,13 @@ class Frame:
         # счетчик ссылок для системы автоматического управления памятью (см. сборщик мусора)
         self.ref  = 0
 ```
+```python
+    # служебные методы для сборки мусора,
+    def _use(self): self.ref += 1
+    # для Python полагаемся на встроенные механизмы автоматической памяти
+    def _free(self): self.ref -= 1
+    # при реализации на C++ придется писать собственные спец.аллокаторы
+```
 ### текстовый дамп: только короткий заголовок и полный (в виде дерева)
 ```python
     # callback для print, вызывается автоматически в т.ч. в выражениях '%s' % frame
@@ -54,24 +61,31 @@ class Frame:
     def _val(self):
         return str(self.val)
 ```
-```python    
-    def _use(self): self.ref += 1
-    def _free(self): self.ref -= 1
-```
-```python    
+### переопределение операторов Python для фреймов
+```python
+    # A['key']
     def __getitem__(self,key):
         return self.slot[key]
+    # A['key'] = B
     def __setitem__(self,key,that):
         self.slot[key] = that ; that._use() ; return self
+    # A << B ~> A[B.val] = B
     def __lshift__(self,that):
         self[that.val] = that ; return self
+    # A // B
     def __floordiv__(self,that):
         return self.push(that)
 ```
-```python    
+### стековые операции на `nest[]`
+```python
+    # ( -- A )
     def push(self,that):
         self.nest.append(that) ; that._use() ; return self
 ```
+### формирование графа фреймов на Python
+
+Для работы с сетями ([[граф]]ами) фреймов в исходном коде на Python достаточно только переопределенных операторов:
+
 ```python
 hello = Frame('hello') ; hello // hello ; hello << hello
 print(hello)
