@@ -2,14 +2,22 @@
 
 https://github.com/ponyatov/itstep/wiki/Skynet
 
-```
+```python
 class Frame:
+
+    # конструктор
     def __init__(self,V):
+        # тэг типа/класса
         self.type = self.__class__.__name__.lower()
+        # скалярное значение
         self.val  = V
+        # ассоциативный массив слотов, указывающий на другие слоты по имени
         self.slot = {}
+        # упорядоченное хранилище = вектор = стек = очередь
         self.nest = []
+        # счетчик ссылок для системы автоматического управления памятью (см. сборщик мусора)
         self.ref  = 0
+
     def __repr__(self):
         return self.dump()
     def dump(self,depth=0,prefix=''):
@@ -45,7 +53,7 @@ class Frame:
     def push(self,that):
         self.nest.append(that) ; that._use() ; return self
 ```
-```
+```python
 hello = Frame('hello') ; hello // hello ; hello << hello
 print(hello)
 ```
