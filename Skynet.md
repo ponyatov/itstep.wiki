@@ -58,11 +58,11 @@ class Frame:
         self.nest.append(that) ; return self
 ```
 
-* type holds object class (the string used not only for demonstration but also PLY parser library requires this field as a token type indicator)
-* val is value: any scalar data type available in your implementation language
-* slot is a string-keyed associative array binds names to Minsky slots -- slot name points to other Frame class instance forming frame network.
-nest means nested: I added this as it was required to represent any ordered data, including branches of AST parsing trees (see any computer language design tutorial)
-* ref is a reference counter required for dynamic memory arbitration if your implementation language does not have automatic memory management itself (say C++)
+* **type** хранит класс объекта (фрейма); строки используются не только в демонстрационных целях, но также библиотека парсеров [[PLY]] требует наличие этого поля как индикатора типа [[токена|токен]]
+* **val** это значение (value): любой [[скалярный тип]] данных, доступный в вашем [[языке реализации|язык реализации]]
+* **slot** [[ассоциативный массив]] со строковыми ключами, который привязывает имена как это делают слоты Мински -- имя слота указывает на другой экземпляр класса Frame, формируя сеть фреймов (направленный граф).
+* **nest** значит вложенный (nested): я добавил это поле так как оно **необходимо для хранения любых упорядоченных данных**, including branches of AST parsing trees (see any computer language design tutorial)
+* **ref** это счетчик ссылок, который необходим для управления динамической памятью, если ваш язык реализации не поддерживает [[автоматическую память]] (например [[С++|Cpp]])
 
 ```
 hello = Frame('hello') ; hello // hello ; hello << hello
