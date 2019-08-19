@@ -8,7 +8,7 @@
 
 Реализация довольно сложная, включает
 * специальный метод рекурсивного обхода дерева фреймов:
-```
+```py
 class Frame:
     def plot(self,depth=0,parent=None,link=None):
         nodes = ''
@@ -30,3 +30,5 @@ class Frame:
             nodes += j.plot(depth+1,parent=self,link=count)
         return nodes    
 ```
+* набор шаблонов [[Jinja2]] для [[Flask]]
+* подгружаемую внешнюю библиотеку [[GOjs]]
