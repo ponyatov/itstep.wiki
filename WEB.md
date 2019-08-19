@@ -50,3 +50,12 @@ glob << WEB
         
 WEB(glob)
 ```
+
+```
+<context:global> @7f2d32f23320 #0
+	WEB = <web:metaL> @7f2d32cef208 #1
+		host = <ip:127.0.0.1> @7f2d32f23518 #1
+		port = <port:8888> @7f2d329f74a8 #1
+	NOP = <cmd:<lambda>> @7f2d32f23438 #1
+	BYE = <cmd:BYE> @7f2d32f233c8 #1
+```
