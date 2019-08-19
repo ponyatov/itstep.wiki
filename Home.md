@@ -97,5 +97,6 @@
   * [[Java]]
   * [[Prolog]]
   * [[Smalltalk]]
+  * [[Форт]]
 
 
