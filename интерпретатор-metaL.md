@@ -4,27 +4,39 @@
 
 ```py
 ########################################################## интерпретатор команд
-
+```
+```py
 # ( -- token ) парсер выделяет один токен из входного потока
 def WORD(ctx):
     token = lexer.token()
     if token: ctx // token
     return token 
-
+```
+```py
 # ( symbol:token -- found | token ) поиск в словаре по имени
 def FIND(ctx):
     token = ctx.pop()
     try:   ctx // ctx[token.val]  ; return True
     except KeyError: ctx // token ; return False
-    
-# ( str -- ... ) интерпретатор
+```
+```py
+# ( frame -- ) выполнить фрейм
+def EVAL(ctx):
+    ctx.pop().eval(ctx)
+```
+```py
+# ( str -- ... ) интерпретатор строки как команды metaL
 def INTERPRET(ctx):
     lexer.input(ctx.pop().val)
     while True:
         if not WORD(ctx): break
         if isinstance(ctx.top(), Symbol):
             if not FIND(ctx): pass
-
+        if ctx.compile:
+              COMPILE(ctx)
+        else: EVAL(ctx)
+```
+```py
 # Read-Eval-Print-Loop
 def REPL(ctx):
     while True:
