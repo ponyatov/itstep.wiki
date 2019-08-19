@@ -31,3 +31,8 @@ $(GZ)/$(BR_GZ):
 
 * не выключайте [[squashfs]], 
   - иначе сборщик не добавит в прошивку [[.dts]] и система не будет запускаться
+
+### [[расширение Buildroot]]
+
+* [пользовательские пакеты](http://buildroot.uclibc.org/downloads/manual/manual.html#adding-packages)
+* [полностью кастомный пакет](https://github.com/maximeh/buildroot/blob/master/docs/manual/adding-packages-generic.txt)
