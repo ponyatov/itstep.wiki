@@ -31,7 +31,7 @@ class Web(Net):
         def index():
             return flask.render_template('index.html',ctx=ctx,web=self)
         
-        @app.route('/<path:path>.css')
+        @app.route('/<path>.css')
         def css(path):
             return flask.Response(\
                 flask.render_template(path + '.css',ctx=ctx,web=self),\
