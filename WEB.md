@@ -8,6 +8,12 @@ class IO(Frame): pass
 ############################################################### сетевые функции
 
 class Net(IO): pass
+
+class IP(Net): pass
+
+class Port(Net):
+    def __init__(self,V):
+        Net.__init__(self, int(V))
 ```
 ```py
 ################################################################# web-интерфейс
@@ -15,10 +21,23 @@ class Net(IO): pass
 class Web(Net):
     def __init__(self,V):
         Net.__init__(self, V)
-        self.flask = __import__('flask')
+        self['host'] = IP('127.0.0.1')
+        self['port'] = Port(8888)
     def eval(self,ctx):
-        app = self.flask.Flask(self.val)
-        app.run(host='127.0.0.1',port=8888,debug=True)
+        flask = __import__('flask')
+        app   = flask.Flask(self.val)
+        
+        @app.route('/')
+        def index():
+            return flask.render_template('index.html',ctx=ctx,web=self)
+        
+        @app.route('/<path:path>.css')
+        def css(path):
+            return flask.Response(\
+                flask.render_template(path + '.css',ctx=ctx,web=self),\
+                mimetype='text/css')
+        
+        app.run(host=self['host'].val,port=self['port'].val,debug=True)
 ```
 ```py
 ################################################################# web-интерфейс
