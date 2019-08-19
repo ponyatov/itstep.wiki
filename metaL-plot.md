@@ -31,5 +31,83 @@ class Frame:
         return nodes    
 ```
 * набор шаблонов [[Jinja2]] для [[Flask]]
+  * all.html
 ```html
+{% block head %}
+<head>
+<title>{{ctx.head()}}</title>
+<link rel="shortcut icon" href="/logo.png">
+<link rel="stylesheet" href="/dark.css">
+{% block lib %}
+{% endblock %}
+</head>
+{% endblock %}
+
+
+{% block dump %}
+{% endblock %}
+
+{% block script %}
+<script></script>
+{% endblock %}
+```
+  * plot.html
+```html
+{% extends "all.html" %}
+
+{% block lib %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gojs/2.0.5/go.js"></script>
+{% endblock %}
+
+{% block dump %}
+<style>
+#plot { width:95%; height:85%; border: 1px solid white; }
+</style>
+<div id=plot></div>
+{% endblock %}
+
+{% block script %}
+<script>
+
+var $ = go.GraphObject.make;
+var dia = $(go.Diagram, "plot", {
+		"toolManager.mouseWheelBehavior": go.ToolManager.WheelZoom,
+	});
+
+dia.model = $(go.TreeModel);
+dia.model.nodeDataArray = [
+	{% autoescape false %}
+		{{ctx.plot()}}
+	{% endautoescape %}
+];
+
+dia.nodeTemplate =
+	$(go.Node, "Auto",
+		{ background: "transparent" },
+		$(go.Shape,
+			{ figure: "RoundedRectangle", fill: "darkblue" }),
+		$(go.TextBlock,
+			{stroke:"white", font:"{{web['font']['size'].val}} {{web['font'].val}}"},
+			new go.Binding("text", "head"))
+	);
+	
+dia.linkTemplate =
+    $(go.Link,
+    	$(go.Shape, { stroke:"white" }),
+    	$(go.Shape, { toArrow: "StretchedDiamond", stroke:"white", fill:"darkgreen" }),
+    	$(go.TextBlock,
+    		{
+    			stroke:"yellow", background:"black", 
+    			font:"{{web['font']['size'].val}} {{web['font'].val}}",
+    			segmentIndex: 0, segmentFraction: 0.8
+    		},
+    		new go.Binding("text", "link"))
+   	);
+	
+dia.layout = new go.ForceDirectedLayout();	
+
+</script>
+{% endblock %}
+
+```
 * подгружаемую внешнюю библиотеку [[GOjs]]
