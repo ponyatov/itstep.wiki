@@ -20,3 +20,14 @@ class Web(Net):
         app = self.flask.Flask(self.val)
         app.run(host='127.0.0.1',port=8888,debug=True)
 ```
+```py
+################################################################# web-интерфейс
+
+def WEB(ctx): ctx['WEB'] = Web('metaL') ; ctx['WEB'].eval(ctx)
+glob << WEB
+```
+```py
+################################################################# инициализация
+        
+WEB(glob)
+```
