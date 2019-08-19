@@ -19,6 +19,7 @@ def FIND(ctx):
     try:   ctx // ctx[token.val]  ; return True
     except KeyError: ctx // token ; return False
 ```
+### [[metaL исполнение фрейма]]
 ```py
 # ( frame -- ) выполнить фрейм
 def EVAL(ctx):
