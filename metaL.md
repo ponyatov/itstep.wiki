@@ -38,10 +38,14 @@ _Язык `metaL` не предназначен для программиров�
 
 import ply.lex as lex
 
-tokens = ['symbol']
+tokens = ['symbol','integer']
 
 t_ignore = ' \t\r\n'
 t_ignore_comment = '[\\\#].*'
+
+def t_integer(t):
+    r'[+\-]?[0-9]+'
+    return Integer(t.value)
 
 def t_symbol(t):
     r'[^ \t\r\n\\\#]+'
@@ -52,6 +56,8 @@ def t_error(t):
 
 lexer = lex.lex()
 ```
+
+Да, это весь парсер. Объекты класса [[Symbol]] имеют в `metaL` особую роль -- это тип токенов по умолчанию, которые интерпретатор ищет в словаре по имени, и запускает найденную структуру в текущем [[контексте|Context]].
 
 ## система типов
 
