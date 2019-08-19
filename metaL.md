@@ -67,12 +67,20 @@ def WORD(ctx):
     token = lexer.token()
     if token: ctx // token
     return token 
+
+# ( symbol:token -- found | token ) поиск в словаре по имени
+def FIND(ctx):
+    token = ctx.pop()
+    try:   ctx // ctx[token.val]  ; return True
+    except KeyError: ctx // token ; return False
     
 # ( str -- ... ) интерпретатор
 def INTERPRET(ctx):
     lexer.input(ctx.pop().val)
     while True:
         if not WORD(ctx): break
+        if isinstance(ctx.top(), Symbol):
+            if not FIND(ctx): pass
 
 # Read-Eval-Print-Loop
 def REPL(ctx):
