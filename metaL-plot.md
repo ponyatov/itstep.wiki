@@ -31,4 +31,5 @@ class Frame:
         return nodes    
 ```
 * набор шаблонов [[Jinja2]] для [[Flask]]
+```html
 * подгружаемую внешнюю библиотеку [[GOjs]]
