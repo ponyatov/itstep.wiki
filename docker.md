@@ -194,7 +194,8 @@ Reading package lists... Done
 root@d151ac245afa:/openwrt# apt-get install -u \
                             make git libncurses5-dev gcc m4 gawk \
                             build-essential xz-utils wget \
-                            libz-dev libssl-dev unzip subversion
+                            libz-dev libssl-dev unzip subversion \
+                            python
 
 Reading package lists... Done
 Building dependency tree       
@@ -224,7 +225,7 @@ Do you want to continue [Y/n]?
 root@d151ac245afa:/openwrt# make config-clean
 root@d151ac245afa:/openwrt# make menuconfig
 ```
-* получаем аналогичную проблему с левыми бинарниками, и невнятные сообщения об ошибках
+* получаем аналогичную проблему с бинарниками для 32-битной виртуалки, и невнятные сообщения об ошибках
 ```
 root@d151ac245afa:/openwrt# rm -rf staging_dir/host
 ```
