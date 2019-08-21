@@ -227,7 +227,7 @@ root@d151ac245afa:/openwrt# make menuconfig
 ```
 * получаем аналогичную проблему с бинарниками для 32-битной виртуалки, и невнятные сообщения об ошибках
 ```
-root@d151ac245afa:/openwrt# rm -rf staging_dir/host
+root@d151ac245afa:/openwrt# rm -rf staging_dir/host staging_dir/toolchain-*
 ```
 * пересобираем весь toolchain несколько часов
 ```
