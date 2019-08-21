@@ -106,3 +106,13 @@ Server:
 
 WARNING: No swap limit support
 ```
+
+### сборка древней прошивки
+
+```
+$ docker create -it -v ~/slon/docker/openwrt:/openwrt -v ~/slon/rootfs:/openwrt/files ubuntu:12.04.5 bash
+d151ac245afa9abdedb9857aa808dc3132d807450138456582ad4956d9f9492c
+
+```
+
+
