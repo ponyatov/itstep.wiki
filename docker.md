@@ -191,7 +191,7 @@ Reading package lists... Done
 ```
 * **ставим пакеты разработчика** (долго и много)
 ```
-root@d151ac245afa:/openwrt# apt-get install -u make git libncurses-dev gcc m4 gawk
+root@d151ac245afa:/openwrt# apt-get install -u make git libncurses-dev gcc m4 gawk build-essential
 
 Reading package lists... Done
 Building dependency tree       
