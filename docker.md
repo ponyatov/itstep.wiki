@@ -191,7 +191,10 @@ Reading package lists... Done
 ```
 * **ставим пакеты разработчика** (долго и много)
 ```
-root@d151ac245afa:/openwrt# apt-get install -u make git libncurses-dev gcc m4 gawk build-essential
+root@d151ac245afa:/openwrt# apt-get install -u \
+                            make git libncurses5-dev gcc m4 gawk \
+                            build-essential xz-utils wget \
+                            libz-dev libssl-dev unzip subversion
 
 Reading package lists... Done
 Building dependency tree       
