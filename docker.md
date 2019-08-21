@@ -216,5 +216,10 @@ Need to get 44.1 MB of archives.
 After this operation, 127 MB of additional disk space will be used.
 Do you want to continue [Y/n]? 
 ```
+* проблема с `menuconfig` из-за того что бэкап был слит вместе с собранными в другой системе бинарниками, подчищаем:
+```
+root@d151ac245afa:/openwrt# make config-clean
+root@d151ac245afa:/openwrt# make menuconfig
+```
 
 
