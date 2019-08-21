@@ -224,5 +224,26 @@ Do you want to continue [Y/n]?
 root@d151ac245afa:/openwrt# make config-clean
 root@d151ac245afa:/openwrt# make menuconfig
 ```
-
+* получаем аналогичную проблему с левыми бинарниками, и невнятные сообщения об ошибках
+```
+root@d151ac245afa:/openwrt# rm -rf staging_dir/host
+```
+* пересобираем весь toolchain несколько часов
+```
+root@d151ac245afa:/openwrt# make 
+ make[1] world
+ make[2] tools/install
+ make[3] -C tools/patch compile
+ make[3] -C tools/patch install
+ make[3] -C tools/sed compile
+ make[3] -C tools/sed install
+ make[3] -C tools/m4 compile
+ make[3] -C tools/m4 install
+ make[3] -C tools/autoconf compile
+ make[3] -C tools/autoconf install
+ make[3] -C tools/pkg-config compile
+ make[3] -C tools/pkg-config install
+ make[3] -C tools/xz compile
+...
+```
 
