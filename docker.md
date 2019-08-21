@@ -13,6 +13,8 @@
 
 ### установка
 
+* https://docs.docker.com/install/linux/docker-ce/debian/
+
 ```
 $ cat /etc/apt/sources.list.d/docker.list 
 deb [arch=amd64] https://download.docker.com/linux/debian stretch stable
