@@ -20,7 +20,15 @@ IP   ?= 111.111.111.111
 PORT ?= 2345
 debug: hello.mips
 	$(GDB) -ex "target extended-remote $(IP):$(PORT)" \
-		-ex "set remote exec-file /$<" \
+		-ex "set remote exec-file /tmp/$<" \
 		-ex "run" $<
 # target$ gdbserver --multi 111.111.111.111:2345
 ```
+
+### команды gdb для удаленной отладки
+
+| | | |
+|-|-|-|
+|(gdb)|monitor exit|завершить работу `gdbserver` на удаленной стороне|
+||set remote exec-file /tmp/hello|указать куда записать программу перед запуском|
+|||(не работает для микроконтроллеров)|
