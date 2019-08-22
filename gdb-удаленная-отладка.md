@@ -10,7 +10,7 @@
 На целевой системе должна быть запущена специальная программа, обрабатывающая [[команды отладчика|gdb протокол]] -- `gdbserver`. 
 
 ```
-target$ gdbserver --multi any:2345
+openwrt$ gdbserver --multi any:2345
 ```
 ```
 host$ make debug
