@@ -13,21 +13,28 @@
 
 ```
 $ make remote
-Ctrl-C
+Ctrl-Z
+$ bg
+```
+```
 $ make debug
 ```
 ```
 IP   ?= 111.111.111.111
 PORT ?= 12345
 
+   IP_FORWARDING = $(IP)
+# GDB_FORWARDING = -L $(PORT):$(IP):$(PORT)
+#  IP_FORWARDING = localhost
+
 debug: hello.mips
-	$(GDB) -ex "target extended-remote $(IP):$(PORT)" \
+	$(GDB)	-ex "target extended-remote $(IP_FORWARDING):$(PORT)" \
 		-ex "set sysroot $(STAGING)" \
 		-ex "remote put $< /tmp/$<" \
 		-ex "set remote exec-file /tmp/$<" \
 		-ex "run" $<
 remote:
-	ssh root@$(IP) -L $(PORT):$(IP):$(PORT) 'gdbserver --multi :$(PORT)'
+	ssh root@$(IP) $(GDB_FORWARDING) 'gdbserver --multi $(IP_FORWARDING):$(PORT)'
 ```
 
 **Внимание! приведен пример запуска отладки, который можно использовать только в локальной сети!**
@@ -43,6 +50,7 @@ remote:
 | | | |
 |-|-|-|
 |(gdb)|`monitor exit`|завершить работу `gdbserver` на удаленной стороне|
+||`remote put host.file /tmp/target.file`|загрузка файла на удаленный хост|
 ||`set remote exec-file /tmp/hello`|указать куда записать программу перед запуском|
 |||(не работает для микроконтроллеров)|
 ||`set sysroot [Directory]`|путь к [[STAGING]] каталогу для загрузки символов из библиотек целевой системы|
