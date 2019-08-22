@@ -16,5 +16,5 @@ target$ gdbserver --multi any:2345
 host$ make debug
 IP   ?= 111.111.111.111
 PORT ?= 2345
-$(GDB) -x "target extended-remote $(IP):$(PORT)" program.mips.elf
+$(GDB) -ex "target extended-remote $(IP):$(PORT)" program.mips.elf
 ```
