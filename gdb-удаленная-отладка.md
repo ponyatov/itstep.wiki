@@ -12,19 +12,22 @@
 На целевой системе должна быть запущена специальная программа, обрабатывающая [[команды отладчика|gdb протокол]] -- `gdbserver`. 
 
 ```
-openwrt$ gdbserver --multi any:2345
+$ make remote
+Ctrl-C
+$ make debug
 ```
 ```
-host$ make debug
-```
-```make
 IP   ?= 111.111.111.111
-PORT ?= 2345
+PORT ?= 12345
+
 debug: hello.mips
 	$(GDB) -ex "target extended-remote $(IP):$(PORT)" \
+		-ex "set sysroot $(STAGING)" \
+		-ex "remote put $< /tmp/$<" \
 		-ex "set remote exec-file /tmp/$<" \
 		-ex "run" $<
-# target$ gdbserver --multi 111.111.111.111:2345
+remote:
+	ssh root@$(IP) -L $(PORT):$(IP):$(PORT) 'gdbserver --multi :$(PORT)'
 ```
 
 **Внимание! приведен пример запуска отладки, который можно использовать только в локальной сети!**
