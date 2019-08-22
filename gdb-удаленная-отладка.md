@@ -14,7 +14,13 @@ openwrt$ gdbserver --multi any:2345
 ```
 ```
 host$ make debug
+```
+```make
 IP   ?= 111.111.111.111
 PORT ?= 2345
-$(GDB) -ex "target extended-remote $(IP):$(PORT)" program.mips.elf
+debug: hello.mips
+	$(GDB) -ex "target extended-remote $(IP):$(PORT)" \
+		-ex "set remote exec-file /$<" \
+		-ex "run" $<
+	# target$ gdbserver --multi 111.111.111.111:2345
 ```
