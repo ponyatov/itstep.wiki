@@ -4,3 +4,6 @@
 * [[gdb локальная отладка]]
 * [[gdb прямое подключение программатора]]
 * [[gdb удаленная отладка]]
+
+* https://habr.com/ru/company/rainbow/blog/251053/
+* http://emb-linux.narod.ru/articles/debug/debug.html
