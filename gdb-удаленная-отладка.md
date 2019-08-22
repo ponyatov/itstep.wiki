@@ -22,5 +22,5 @@ debug: hello.mips
 	$(GDB) -ex "target extended-remote $(IP):$(PORT)" \
 		-ex "set remote exec-file /$<" \
 		-ex "run" $<
-	# target$ gdbserver --multi 111.111.111.111:2345
+# target$ gdbserver --multi 111.111.111.111:2345
 ```
