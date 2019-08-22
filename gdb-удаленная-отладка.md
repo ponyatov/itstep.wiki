@@ -10,11 +10,11 @@
 На целевой системе должна быть запущена специальная программа, обрабатывающая [[команды отладчика|gdb протокол]] -- `gdbserver`. 
 
 ```
-target$ gdbserver --multi host:2345
+target$ gdbserver --multi any:2345
 ```
 ```
 host$ make debug
 IP   ?= 111.111.111.111
 PORT ?= 2345
-$(GDB) -e "target extended-remote $(IP):$(PORT)" program.mips.elf
+$(GDB) -x "target extended-remote $(IP):$(PORT)" program.mips.elf
 ```
