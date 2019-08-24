@@ -5,5 +5,6 @@
 https://www.eremex.ru/products/delta-design/
 
 Включает:
-* симулятор [[SimOne]]
-* трассировщик [[TopoR]]
+* пакет схемотехнического моделирования [[SimOne]]
+* HDL симулятор [[Simtera]]
+* топологический трассировщик [[TopoR]]
