@@ -101,5 +101,5 @@
   * [[Prolog]]
   * [[Smalltalk]]
   * [[Форт]]
-  * [[Nim]]
+  * [Nim](https://github.com/ponyatov/nims/wiki)
 * [[Компьютер для самых маленьких]]
