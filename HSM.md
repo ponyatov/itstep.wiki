@@ -1,3 +1,4 @@
 ## шаблон программирования HSM: Hierarchical State Machine
 
-[[qp]]
+* [[конечный автомат]]
+* [[qp]]
