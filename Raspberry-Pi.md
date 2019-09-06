@@ -24,3 +24,5 @@ https://ru.wikipedia.org/wiki/Raspberry_Pi
 
 ### [[Raspberry Pi 3 B]]
 ### [[Raspberry Pi 4 Model B]]
+
+## [[HW=rpi3|rpi]]
