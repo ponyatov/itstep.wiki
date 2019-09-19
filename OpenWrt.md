@@ -115,3 +115,5 @@ openwrt$ make
 ```
 
 [[openwrt/Makefile]]
+
+[[OpenWrt: кросс-компиляция для RT5350]]
