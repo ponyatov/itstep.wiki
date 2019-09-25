@@ -4,7 +4,7 @@
 
 * https://nim-lang.org/
 * http://nim-lang.ru/
-* [playground](https://code.labstack.com/nim)
+* [playground](https://code.labstack.com/nim) (online редактор и выполнение программ)
 
 ### Tutorial
 
