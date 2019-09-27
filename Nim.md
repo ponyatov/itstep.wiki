@@ -16,3 +16,8 @@
 * [Nim by Example](https://nim-by-example.github.io/)
 * book [Nim in Action](http://file.allitebooks.com/20180516/Nim%20in%20Action.pdf)
 
+### Embedded
+
+* [MIPS OpenWrt target](https://github.com/ponyatov/nims/tree/master/mips)
+* Araq's Musings [A new runtime for Nim](https://nim-lang.org/araq/ownedrefs.html)
+  * [[Nim: newruntime перевод]]
