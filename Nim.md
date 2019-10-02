@@ -6,7 +6,7 @@
 * http://nim-lang.ru/
 * [playground](https://code.labstack.com/nim) (online редактор и выполнение программ)
 
-### Tutorial
+### Tutorials
 
 * https://narimiran.github.io/nim-basics/
 * official **Nim Tutorial**
@@ -15,6 +15,10 @@
   * https://nim-lang.org/docs/tut3.html
 * [Nim by Example](https://nim-by-example.github.io/)
 * book [Nim in Action](http://file.allitebooks.com/20180516/Nim%20in%20Action.pdf)
+
+### Video
+
+* https://www.youtube.com/playlist?list=PLddc343N7YqjQQ7HAlWQqqnri7abCz9Lz
 
 ### Embedded
 
