@@ -1,6 +1,6 @@
 ## Python: магия генераторов
 
-* https://it-events.com/system/attachments/files/000/001/026/original/piterpy__2.pdf?1427296698
+* [Recursive generators and backtracking search](https://mail.python.org/pipermail/python-list/2005-October/307338.html)
 
 #### (c) David M. Beazley
 
@@ -8,3 +8,7 @@
   * [[Python: трюки с генераторами для системных программистов]]
 * [A Curious Course on Coroutines and Concurrency](http://www.dabeaz.com/coroutines/)
 * [Generators: The Final Frontier](http://www.dabeaz.com/finalgenerator/)
+
+#### Внутренности реализации
+
+* https://it-events.com/system/attachments/files/000/001/026/original/piterpy__2.pdf?1427296698
