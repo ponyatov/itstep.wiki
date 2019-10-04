@@ -25,12 +25,39 @@
 `bytes_sent = line.rsplit(None,1)[1]`
 * Это либо число, либо пропущенное значение (-)\
 `81.107.39.38 - ... "GET /ply/ HTTP/1.1" 304 -`
-* Преобразование значения\
+* Преобразование значения
 ```
 if bytes_sent != '-':
     bytes_sent = int(bytes_sent)
 ```
 
+## Не-генераторное решение
 
+* Просто используйте простой цикл `for`
+```
+with open("access-log") as wwwlog:
+    total = 0
+    for line in wwwlog:
+        bytes_sent = line.rsplit(None,1)[1]
+        if bytes_sent != '-':
+            total += int(bytes_sent)
+    print("Total", total)
+```
+* Мы читаем построчно и просто обновляем сумму
+* Однако, это стиль 90х...
 
+## Генераторное решение
+
+* Давайте используем несколько генераторных выражений
+```
+with open("access-log") as wwwlog:
+    bytecolumn = (line.rsplit(None,1)[1] for line in wwwlog)
+    bytes_sent = (int(x) for x in bytecolumn if x != '-')
+    print("Total", sum(bytes_sent))
+```
+* Вау! Это другое!
+  * Меньше кода
+  * Совершенно другой стиль программирования
+
+## Генераторы как трубопровод
 
