@@ -77,4 +77,51 @@ AAPL
 >>>
 ```
 
+### Итерация по строке
+
+* Если вы перебираете строку, вы получаете символы
+```
+>>> s = "Yow!"
+>>> for c in s:
+... print(c)
+...
+Y
+o
+w
+!
+>>>
+```
+
+### Итерация по файлу
+
+* Если вы итерируете по файлу, вы получаете строки
+```
+>>> for line in open("real.txt"):
+... print(line, end='')
+...
+ Real Programmers write in FORTRAN
+ Maybe they do now,
+ in this decadent era of
+ Lite beer, hand calculators, and "user-friendly" software
+ but back in the Good Old Days,
+ when the term "software" sounded funny
+ and Real Computers were made out of drums and vacuum tubes,
+ Real Programmers wrote in machine code.
+ Not FORTRAN. Not RATFOR. Not, even, assembly language.
+ Machine Code.
+ Raw, unadorned, inscrutable hexadecimal numbers.
+ Directly.
+```
+
+### Потребление итерируемых объектов
+
+* Многие операции потребляют итерируемый объект
+* Редукции:\
+`sum(s)`, `min(s)`, `max(s)`
+* Конструкторы\
+`list(s)`, `tuple(s)`, `set(s)`, `dict(s)`
+* Различные операторы\
+`item in s`
+* Many others in the library
+
 
