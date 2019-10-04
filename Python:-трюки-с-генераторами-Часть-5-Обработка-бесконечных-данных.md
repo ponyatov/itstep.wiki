@@ -20,3 +20,30 @@
 * Но вы не знаете, сколько данных на самом деле будет записано (неограниченно)
 * И файлы журнала часто могут быть огромными
 
+## Мониторинг файла
+
+* Python-версия `tail -f`
+```
+import time
+import os
+
+def follow(thefile):
+    thefile.seek(0, os.SEEK_END)    # конец файла
+    while True:
+        line = thefile.readline()
+        if not line:
+            time.sleep(0.1)         # короткий сон
+            continue
+        yield line
+```
+* Идея: Перемещаться на конец файла и многократно пытаться читать новые строки. Если в файл будут записаны новые данные, мы их заберем.
+
+### Пример
+
+* Используем нашу следящую функцию:
+```
+logfile  = open("access-log")
+loglines = follow(logfile)
+for line in loglines: print(line, end='')
+```
+* Это выдает тот же результат, что и `tail -f`
