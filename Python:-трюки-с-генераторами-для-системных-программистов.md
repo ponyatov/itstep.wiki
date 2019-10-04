@@ -6,42 +6,38 @@
 Первоначально представлен на PyCon 2008\
 Обновлено: октябрь 2018 г.
 
-Introduction 3.0
+### Введение 3.0
 
-This tutorial was originally presented at PyCon'2008
-(Chicago). Although the original tutorial was written for
-Python 2.5, the underlying concepts remain current. This
-revised version of the tutorial has been updated to Python 3.7.\
-Enjoy!
+Этот учебник был первоначально представлен на PyCon'2008 (Чикаго). Хотя исходное руководство было написано для Python 2.5, основные концепции остаются актуальными. Эта пересмотренная версия руководства была обновлена для Python 3.7.\
+Наслаждайтесь!
 
--- Dave Beazley (October 2018)
+-- Dave Beazley (октябрь 2018)
 
-If you like this tutorial, come to Chicago and take an advanced
-programming class!
+Если вам понравился этот урок, приезжайте в Чикаго и возьмите продвинутый курс программирования!
 
 https://www.dabeaz.com/courses.html
 
-## Support Files
+### Support Files
 
 * Files used in this tutorial are available here:\
 http://www.dabeaz.com/generators/
 * Go there to follow along with the examples
 
-## An Introduction
+### An Introduction
 
 * Generators are cool!
 * But what are they?
 * And what are they good for?
 * That's what this tutorial is about
 
-## Our Goal
+### Our Goal
 
 * Explore practical uses of generators
 * Focus is "systems programming"
 * Which loosely includes files, file systems, parsing, networking, threads, etc.
 * My goal: To provide some more compelling examples of using generators
 
-## Disclaimer
+### Disclaimer
 
 * This isn't meant to be an exhaustive tutorial on generators and related theory
 * Will be looking at a series of examples
@@ -51,7 +47,8 @@ http://www.dabeaz.com/generators/
 ## Part I
 ## Introduction to Iterators and Generators
 
-## Iteration
+### Iteration
+
 * As you know, Python has a "for" statement
 * You use it to iterate over a collection of items
 ```
