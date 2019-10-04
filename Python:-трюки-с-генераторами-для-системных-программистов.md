@@ -124,4 +124,38 @@ w
 `item in s`
 * Many others in the library
 
+### Протокол итерации
 
+* Причина, по которой вы можете перебирать различные объекты, заключается в том, что существует определенный протокол (интерфейс):
+```
+>>> items = [1, 4, 5]
+>>> it = iter(items)
+>>> it.__next__()
+1
+>>> it.__next__()
+4
+>>> it.__next__()
+5
+>>> it.__next__()
+Traceback (most recent call last):
+ File "<stdin>", line 1, in <module>
+StopIteration
+>>>
+```
+
+* Взгляд изнутри на цикл `for`
+```
+for x in obj:
+    # statements
+```
+* Под капотом
+```
+_iter = iter(obj)            # Получить объект итератора
+while 1:
+    try:
+        x = _iter.__next__() # Получить следующий элемент
+    except StopIteration:    # Больше нет элементов
+        break
+ # statements
+ ...
+```
