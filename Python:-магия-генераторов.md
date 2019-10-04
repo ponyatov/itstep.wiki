@@ -9,6 +9,10 @@
 * [A Curious Course on Coroutines and Concurrency](http://www.dabeaz.com/coroutines/)
 * [Generators: The Final Frontier](http://www.dabeaz.com/finalgenerator/)
 
+#### Yield Prolog на Python
+
+* http://yieldprolog.sourceforge.net/tutorial1.html
+
 #### Внутренности реализации
 
 * https://it-events.com/system/attachments/files/000/001/026/original/piterpy__2.pdf?1427296698
