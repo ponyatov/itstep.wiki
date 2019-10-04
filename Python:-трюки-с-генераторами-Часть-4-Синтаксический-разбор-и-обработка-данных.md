@@ -97,3 +97,45 @@ log      = field_map(log,"bytes",
            lambda s: int(s) if s != '-' else 0)
 log      = field_map(log,"status",int)
 ```
+
+## Организовываем структуру
+
+* По мере роста конвейера обработки некоторые его части могут быть полезными компонентами сами по себе.
+  * системо-зависимая часть: генерация потока строк логов из произвольных каталогов
+  * универсальная часть: разбор потока строк в синтаксисе логов Apache
+* Ряд этапов конвейера может быть легко инкапсулирован обычной функцией Python
+
+## Упаковка
+
+* Пример: несколько этапов конвейера внутри функции
+```
+from pathlib import Path
+
+def lines_from_dir(filepat, dirname):
+    names = Path(dirname).rglob(filepat)
+    files = gen_open(names)
+    lines = gen_cat(files)
+    return lines
+```
+* Теперь это компонент общего назначения, который можно использовать как один элемент в других конвейерах.
+* Пример: разбор лога Apache в словари
+```
+def apache_log(lines):
+    groups   = (logpat.match(line) for line in lines)
+    tuples   = (g.groups() for g in groups if g)
+    colnames = ('host','referrer','user','datetime','method','request','proto','status','bytes')
+    log = (dict(zip(colnames, t)) for t in tuples)
+    log = field_map(log, "bytes", lambda s: int(s) if s != '-' else 0)
+    log = field_map(log, "status", int)
+    return log
+```
+### Пример использования
+* Это просто
+```
+lines = lines_from_dir("access-log*","www")
+log   = apache_log(lines)
+for r in log: print(r)
+```
+* Различные компоненты были разделены в соответствии с данными, которые они обрабатывают
+
+
