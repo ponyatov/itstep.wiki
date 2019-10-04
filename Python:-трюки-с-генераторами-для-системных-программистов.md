@@ -47,10 +47,10 @@ http://www.dabeaz.com/generators/
 ## Часть I
 ## Введение в итераторы и генераторы
 
-### Iteration
+### Итерация
 
-* As you know, Python has a "for" statement
-* You use it to iterate over a collection of items
+* Как вы знаете, в Python есть оператор `for`
+* Вы используете его, чтобы перебрать коллекцию элементов
 ```
 >>> for x in [1,4,5,10]:
 ... print(x, end=' ')
@@ -58,7 +58,23 @@ http://www.dabeaz.com/generators/
 1 4 5 10
 >>>
 ```
-* And, as you have probably noticed, you can
-iterate over many different kinds of objects
-(not just lists)
+* И, как вы, наверное, заметили, вы можете перебирать различные типы объектов (не только списки)
+
+### Итерация по словарю
+
+* Если вы перебираете словарь, вы получаете ключи
+```
+>>> prices = { 'GOOG' : 490.10,
+... 'AAPL' : 145.23,
+... 'YHOO' : 21.71 }
+...
+>>> for key in prices:
+... print(key)
+...
+YHOO
+GOOG
+AAPL
+>>>
+```
+
 
