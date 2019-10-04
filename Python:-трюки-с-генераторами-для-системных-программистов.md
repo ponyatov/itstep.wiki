@@ -311,3 +311,12 @@ StopIteration
 <generator object at 0x58760>
 >>>
 ```
+* Общий синтаксис\
+`(expression for i in s if condition)`
+* Что это значит
+```
+for i in s:
+    if condition:
+        yield expression
+```
+
