@@ -17,18 +17,18 @@
 
 https://www.dabeaz.com/courses.html
 
-### Support Files
+### Файлы поддержки
 
-* Files used in this tutorial are available here:\
+* Файлы, используемые в этом учебнике, доступны здесь:\
 http://www.dabeaz.com/generators/
-* Go there to follow along with the examples
+* Идите туда, чтобы следовать курсу параллельно с примерами
 
-### An Introduction
+### Введение
 
-* Generators are cool!
-* But what are they?
-* And what are they good for?
-* That's what this tutorial is about
+* Генераторы это круто!
+* Но что они такое?
+* И для чего они хороши?
+* Вот о чем этот учебник
 
 ### Our Goal
 
