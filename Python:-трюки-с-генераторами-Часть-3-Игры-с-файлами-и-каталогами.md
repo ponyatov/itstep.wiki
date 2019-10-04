@@ -39,4 +39,38 @@ for filename in Path('/').rglob('*.py'):
 
 ## Открывашка для файлов
 
+* Откройте последовательность путей
+```
+import gzip, bz2
+def gen_open(paths):
+    for path in paths:
+        if path.suffix == '.gz':
+            yield gzip.open(path, 'rt')
+        elif path.suffix == '.bz2':
+            yield bz2.open(path, 'rt')
+        else:
+            yield open(path, 'rt')
+```
+* Это интересно .... он принимает последовательность путей в качестве входных данных и выдает последовательность открытых файловых объектов
 
+## cat
+
+* Объединить элементы из одного или нескольких источников в одну последовательность элементов
+```
+def gen_cat(sources):
+    for src in sources:
+        for item in src:
+            yield item
+```
+или c новым синтаксисом `yield from`
+```
+def gen_cat(sources):
+    for src in sources:
+        yield from src
+```
+* Пример:
+```
+lognames = Path('/usr/www').rglob("access-log*")
+logfiles = gen_open(lognames)
+loglines = gen_cat(logfiles)
+```
