@@ -78,3 +78,22 @@ log = field_map(log, "bytes",
 ...
   'method'  : 'GET'}
 ```
+* Опять же, это всего лишь один большой конвейер обработки
+
+## Результирующий код одним куском
+
+```
+from pathlib import Path
+
+lognames = Path('www').rglob('access-log*')
+logfiles = gen_open(lognames)
+loglines = gen_cat(logfiles)
+groups   = (logpat.match(line) for line in loglines)
+tuples   = (g.groups() for g in groups if g)
+colnames = ('host','referrer','user','datetime','method','request','proto','status','bytes')
+
+log      = (dict(zip(colnames, t)) for t in tuples)
+log      = field_map(log,"bytes",
+           lambda s: int(s) if s != '-' else 0)
+log      = field_map(log,"status",int)
+```
