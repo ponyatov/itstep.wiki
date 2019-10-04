@@ -160,3 +160,34 @@ while 1:
  ...
 ```
 * Любой объект, который поддерживает метод `iter()`, называется «**итерируемым**».
+
+### Поддержка итерации
+
+* Пользовательские объекты могут поддерживать итерацию
+* Пример: обратный отсчет ...
+```
+>>> for x in countdown(10):
+... print(x, end=' ')
+...
+10 9 8 7 6 5 4 3 2 1
+>>>
+```
+* Для этого вы должны реализовать для объекта методы `__iter__()` и `__next__()`
+* Пример реализации
+```
+class countdown(object):
+    def __init__(self,start):
+        self.start = start
+    def __iter__(self):
+        return countdown_iter(self.start)
+class countdown_iter(object):
+    def __init__(self, count):
+        self.count = count
+    def __next__(self):
+        if self.count <= 0:
+            raise StopIteration
+        r = self.count
+        self.count -= 1
+        return r
+```
+
