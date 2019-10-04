@@ -48,3 +48,20 @@ http://www.dabeaz.com/generators/
 * I don't know if the code I've written is the "best" way to solve any of these problems.
 * Let's have a discussion
 
+## Part I
+## Introduction to Iterators and Generators
+
+## Iteration
+* As you know, Python has a "for" statement
+* You use it to iterate over a collection of items
+```
+>>> for x in [1,4,5,10]:
+... print(x, end=' ')
+...
+1 4 5 10
+>>>
+```
+* And, as you have probably noticed, you can
+iterate over many different kinds of objects
+(not just lists)
+
