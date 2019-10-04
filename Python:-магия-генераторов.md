@@ -6,9 +6,9 @@
 
 * [Generator Tricks for Systems Programmers](http://www.dabeaz.com/generators/)
   * [[Python: трюки с генераторами для системных программистов]]
-    * [[Python: трюки с генераторами Часть 2 Обработка файлов данных]]
-      * [[Python: трюки с генераторами Часть 3 Игры с файлами и каталогами]]
-        * [[Python: трюки с генераторами Часть 4 Синтаксический разбор и обработка данных]]
+  * [[Python: трюки с генераторами Часть 2 Обработка файлов данных]]
+  * [[Python: трюки с генераторами Часть 3 Игры с файлами и каталогами]]
+  * [[Python: трюки с генераторами Часть 4 Синтаксический разбор и обработка данных]]
 * [A Curious Course on Coroutines and Concurrency](http://www.dabeaz.com/coroutines/)
 * [Generators: The Final Frontier](http://www.dabeaz.com/finalgenerator/)
 
