@@ -74,3 +74,36 @@ lognames = Path('/usr/www').rglob("access-log*")
 logfiles = gen_open(lognames)
 loglines = gen_cat(logfiles)
 ```
+
+## Дополнение: `yield from`
+
+* `yield from` может использоваться для делегирования итерации из вложенных циклов `for/yield`
+```
+def countup(stop):
+    n = 1
+    while n < stop:
+        yield n
+        n += 1
+```
+```
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+```
+```
+def up_and_down(n):
+    yield from countup(n)
+    yield from countdown(n)
+```
+```
+>>> for x in up_and_down(3):
+... print(x)
+...
+1
+2
+3
+2
+1
+>>>
+```
