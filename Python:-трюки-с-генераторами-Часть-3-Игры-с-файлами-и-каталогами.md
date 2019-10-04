@@ -110,3 +110,36 @@ def up_and_down(n):
 
 ## grep
 
+* Генерация последовательности строк, содержащих заданное регулярное выражение
+```
+import re
+def gen_grep(pat, lines):
+    patc = re.compile(pat)
+    return (line for line in lines if patc.search(line))
+```
+* Пример:
+```
+lognames = Path('/usr/www').rglob("access-log*")
+logfiles = gen_open(lognames)
+loglines = gen_cat(logfiles)
+patlines = gen_grep(pat, loglines)
+```
+
+## Пример
+
+* Узнайте, сколько байт передано для определенного шаблона в целом каталоге журналов
+```
+pat        = r"somepattern"
+logdir     = "/some/dir/"
+
+filenames  = Path(logdir).rglob("access-log*")
+logfiles   = gen_open(filenames)
+loglines   = gen_cat(logfiles)
+patlines   = gen_grep(pat,loglines)
+bytecolumn = (line.rsplit(None,1)[1] for line in patlines)
+bytes_sent = (int(x) for x in bytecolumn if x != '-')
+print("Total", sum(bytes_sent))
+```
+
+## Важная концепция
+
