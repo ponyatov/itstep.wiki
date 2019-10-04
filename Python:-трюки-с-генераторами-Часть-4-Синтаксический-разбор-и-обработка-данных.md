@@ -158,3 +158,28 @@ large = (r for r in log if r['bytes'] > 1000000)
 for r in large:
     print(r['request'], r['bytes'])
 ```
+* Найти самую большую передачу данных
+```
+print("%d %s" % max((r['bytes'],r['request']) for r in log))
+```
+* Собрать все уникальные IP-адреса хостов
+```
+hosts = { r['host'] for r in log }
+```
+* Найти количество скачиваний файла
+```
+sum(1 for r in log
+    if r['request'] == '/ply/ply-2.3.tar.gz')
+```
+* Найти, кто долбит `robots.txt`
+```
+addrs = { r['host'] for r in log
+        if 'robots.txt' in r['request'] }
+
+import socket
+for addr in addrs:
+    try:
+        print(socket.gethostbyaddr(addr)[0])
+    except socket.herror:
+        print(addr)
+```
