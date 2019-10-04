@@ -30,22 +30,22 @@ http://www.dabeaz.com/generators/
 * И для чего они хороши?
 * Вот о чем этот учебник
 
-### Our Goal
+### Наша цель
 
-* Explore practical uses of generators
-* Focus is "systems programming"
-* Which loosely includes files, file systems, parsing, networking, threads, etc.
-* My goal: To provide some more compelling examples of using generators
+* Изучить практическое использование генераторов
+* Сфокусироваться на "системном программировании"
+* Что включает в себя файлы, файловые системы, синтаксический разбор, сеть, потоки и т.д.
+* Моя цель: предоставить несколько более убедительных примеров использования генераторов
 
-### Disclaimer
+### Отречение
 
-* This isn't meant to be an exhaustive tutorial on generators and related theory
-* Will be looking at a series of examples
-* I don't know if the code I've written is the "best" way to solve any of these problems.
-* Let's have a discussion
+* Это не полный учебник по генераторам и связанной с ними теории
+* Курс будем рассматривать на серии примеров
+* Я не знаю, является ли написанный мною код «лучшим» способом решения любой из этих проблем.
+* Давайте обсуждать
 
-## Part I
-## Introduction to Iterators and Generators
+## Часть I
+## Введение в итераторы и генераторы
 
 ### Iteration
 
