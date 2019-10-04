@@ -180,6 +180,7 @@ class countdown(object):
         self.start = start
     def __iter__(self):
         return countdown_iter(self.start)
+
 class countdown_iter(object):
     def __init__(self, count):
         self.count = count
@@ -190,4 +191,23 @@ class countdown_iter(object):
         self.count -= 1
         return r
 ```
+### Пример итерации
+
+* Пример использования:
+```
+>>> c = countdown(5)
+>>> for i in c:
+... print(i, end=' ')
+...
+5 4 3 2 1
+>>>
+```
+
+### Комментарии по итерации
+
+* Есть много тонких деталей, связанных с реализацией итераторов для различных объектов.
+* Тем не менее, мы не собираемся это рассматривать
+* Потому что это не учебник по итераторам
+* Мы говорим о генераторах ...
+
 
