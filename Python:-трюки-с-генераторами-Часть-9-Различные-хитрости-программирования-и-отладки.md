@@ -106,4 +106,39 @@ def follow(thefile):
 ```
 * Это позволяет сделать освобождение ресурсов (при необходимости)
 
+## Игнорирование выключения
+
+* Вопрос: Можете ли вы игнорировать `GeneratorExit`?
+* Ответ: Нет. Вы получите `RuntimeError`
+
+## Останов и потоки
+
+* Вопрос: Может ли поток отключить генератор, работающий в другом потоке?
+```py
+lines = follow(open("foo/test.log"))
+
+def sleep_and_close(s):
+    time.sleep(s)
+    lines.close()
+
+threading.Thread(target=sleep_and_close,args=(30,)).start()
+
+for line in lines:
+    print(line, end='')
+```
+* Отдельные потоки не могут вызвать `.close()`
+* Вывод
+```
+Exception in thread Thread-1:
+Traceback (most recent call last):
+    ...
+    File "genfollow.py", line 31, in sleep_and_close
+        lines.close()
+ValueError: generator already executing
+```
+* Точно так же не вызывайте `.close()` из обработчиков сигналов
+
+
+
+
 
