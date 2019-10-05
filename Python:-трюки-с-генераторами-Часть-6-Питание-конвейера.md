@@ -62,7 +62,3 @@ for msg, addr in receive_messages(("",10000), 1024):
 ```
 
 [[Python: трюки с генераторами Часть 7 Расширение конвейера]]
-
-
-http://www.dabeaz.com/generators/Generators.pdf
-
