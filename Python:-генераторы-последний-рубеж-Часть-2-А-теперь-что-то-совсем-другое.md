@@ -99,6 +99,24 @@ with obj:       # --> obj.__enter__()
 ```
 * Если объект реализует эти методы, он может контролировать вход / выход в блок кода
 
+* Шаблон реализации
+```py
+class Manager(object):
+    def __enter__(self):
+        return value
+    def __exit__(self, exc_type, val, tb):
+        if exc_type is None:
+            return
+        else:
+            # обработайте исключение если хотите
+            return True if handled else False
+```
+* Использование:
+```py
+with Manager() as value:
+   statements
+   statements
+```
 
 
 
