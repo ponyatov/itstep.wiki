@@ -134,5 +134,51 @@ stat404 = Stat404(("somehost",15000))
 
 broadcast(log, [stat404])
 ```
-* The 404 entries will go elsewhere...
+* 404 записи пойдут в другое место ...
+
+## Комментарий
+
+* Как только вы начинаете вещание, потребители не могут следовать той же модели программирования, что и раньше
+* Только один цикл `for` может запустить конвейер.
+* Однако вы можете питать существующий конвейер, если хотите запустить его в другом потоке или в другом процессе.
+
+## Поток потребителя
+
+* Пример: маршрутизация элементов в отдельном потоке
+```py
+import queue, threading
+from genqueue import genfrom_queue
+
+class ConsumerThread(threading.Thread):
+    def __init__(self,target):
+        threading. Thread.__init__(self)
+        self.setDaemon(True)
+        self.in_q = queue.Queue()
+        self.target = target
+    def send(self,item):
+        self.in_q.put(item)
+    def run(self):
+        self.target(genfrom_queue(self.in_q))
+```
+* Пример использования (построено на более раннем коде)
+```py
+def find_404(log):
+    for r in (r for r in log if r['status'] == 404):
+        print r['status'],r['datetime'],r['request']
+
+def bytes_transferred(log):
+    total = 0
+    for r in log:
+        total += r['bytes']
+        print("Total bytes", total)
+
+c1 = ConsumerThread(find_404)
+c1.start()
+c2 = ConsumerThread(bytes_transferred)
+c2.start()
+
+lines = follow(open("access-log")) # мониторинг журнала
+log = apache_log(lines)            # преобразование в записи
+broadcast(log,[c1,c2])             # вещание потребителям
+```
 
