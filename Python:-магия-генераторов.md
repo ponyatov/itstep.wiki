@@ -22,6 +22,7 @@
 * [Generators: The Final Frontier](http://www.dabeaz.com/finalgenerator/)
   * [[Python: генераторы последний рубеж]]
   * [[Python: генераторы последний рубеж Часть 1 Предварительные сведения Генераторы и сопрограммы]]
+  * [[Python: генераторы последний рубеж Часть 2 А теперь что-то совсем другое]]
 
 #### Yield Prolog на Python
 
