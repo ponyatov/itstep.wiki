@@ -9,12 +9,12 @@
 ## (де)сериализация
 
 * Превращение сгенерированной последовательность в маринованные объекты
-```
+```py
 def gen_pickle(source):
     for item in source:
         yield pickle.dumps(item, protocol)
 ```
-```
+```py
 def gen_unpickle(infile):
     while True:
         try:
