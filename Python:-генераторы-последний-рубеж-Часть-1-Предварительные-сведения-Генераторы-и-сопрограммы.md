@@ -139,21 +139,56 @@ g.close() # возбуждает исключение GeneratorExit
 * `gen.throw(typ [, val [,tb]])` бросает исключение
 ```py
 def generator():
- ...
- try:
- yield
- except RuntimeError as e:
- ...
- ...
- yield val
+    ...
+    try:
+        yield
+    except RuntimeError as e:
+        ...
+    ...
+    yield val
 
 g = generator()
 next(g) # Advance to yield
-val = g.throw(RuntimeError,
- 'Broken')
+val = g.throw(RuntimeError,'Broken')
 ```
 * исключение попадает на `yield`
 * `throw()` возвращает следующее значение посланное `yield` (если оно указано)
+
+## Возвращаемые значения генератора
+
+* `StopIteration` возбуждается при выходе из генератора
+* Возвращаемое значение (если есть), передается как параметр исключения
+* Примечание: поведение только в Python 3 (в Python 2 генераторы не могут возвращать значения)
+
+## Делегация генератора
+
+* `yield from gen` делегация до вложенного подгенератора
+* Позволяет генераторам вызывать другие генераторы
+* Операции выполняются в текущем `yield`
+* Возвращаемое значение (если есть) возвращается
+
+## Пример делегирования
+
+* Цепочка итерируется вместе
+```py
+def chain(x, y):
+    yield from x
+    yield from y
+```
+```
+>>> a = [1, 2, 3]
+>>> b = [4, 5, 6]
+>>> for x in chain(a, b):
+... print(x,end=' ')
+...
+1 2 3 4 5 6
+>>> c = [7,8,9]
+>>> for x in chain(a, chain(b, c)):
+... print(x, end=' ')
+...
+1 2 3 4 5 6 7 8 9
+>>>
+```
 
 
 
