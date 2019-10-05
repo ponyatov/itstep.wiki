@@ -104,3 +104,35 @@ c3 = Consumer()
 lines = follow(open("access-log"))
 broadcast(lines,[c1,c2,c3])
 ```
+
+## Сетевой потребитель
+
+* Пример:
+```py
+import socket,pickle
+class NetConsumer(object):
+    def __init__(self,addr):
+        self.s = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+        self.s.connect(addr)
+    def send(self,item):
+        pitem = pickle.dumps(item)
+        self.s.sendall(pitem)
+    def close(self):
+        self.s.close()
+```
+* This will route items across the network
+* Пример использования:
+```py
+class Stat404(NetConsumer):
+    def send(self,item):
+        if item['status'] == 404:
+            NetConsumer.send(self,item)
+lines = follow(open("access-log"))
+log   = apache_log(lines)
+
+stat404 = Stat404(("somehost",15000))
+
+broadcast(log, [stat404])
+```
+* The 404 entries will go elsewhere...
+
