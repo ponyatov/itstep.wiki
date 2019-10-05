@@ -84,6 +84,25 @@ TypeError: unsupported operand type(s) for +: 'int' and 'str'
 >>> 
 ```
 
+## Фьючерсы с ошибками
+
+* Обработка ошибок с обратными вызовами
+```py
+def run():
+    fut = pool.submit(func, 2, 3)
+    fut.add_done_callback(result_handler)
+def result_handler(fut):
+    try:
+        result = fut.result()
+        print('Got:', result)
+    except Exception as e:
+        print('Failed: %s: %s' % (type(e).__name__, e))
+```
+* Исключение распространяется из метода `fut.result()`
+
+## Интерлюдия
+
+
 
 
 
