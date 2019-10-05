@@ -11,6 +11,7 @@
   * [[Python: трюки с генераторами Часть 4 Синтаксический разбор и обработка данных]]
   * [[Python: трюки с генераторами Часть 5 Обработка бесконечных данных]]
   * [[Python: трюки с генераторами Часть 6 Питание конвейера]]
+  * [[Python: трюки с генераторами Часть 7 Расширение конвейера]]
 * [A Curious Course on Coroutines and Concurrency](http://www.dabeaz.com/coroutines/)
 * [Generators: The Final Frontier](http://www.dabeaz.com/finalgenerator/)
 
