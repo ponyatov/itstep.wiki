@@ -65,3 +65,23 @@ with timethis('counting'):
 ```
 * Вывод\
 `counting: 0.023`
+
+* Другой пример: временные каталоги
+```py
+import tempfile, shutil
+from contextlib import contextmanager
+@contextmanager
+def tempdir():
+    outdir = tempfile.mkdtemp()
+    try:
+        yield outdir
+    finally:
+        shutil.rmtree(outdir)
+```
+* Пример
+```py
+with tempdir() as dirname:
+    ...
+```
+
+
