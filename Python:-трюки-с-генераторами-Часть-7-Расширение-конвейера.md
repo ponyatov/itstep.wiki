@@ -65,6 +65,41 @@ for r in receivefrom(("",15000)):
     print(r)
 ```
 
+## Генераторы и потоки
+
+* Обработка конвейеров иногда возникает в контексте многопоточного программирования
+* Проблема производителя / потребителя
+```
+Thread_1     Thread_2
+Procucer --> Consumer
+```
+* Вопрос: Можно ли интегрировать генераторный конвейер с многопоточным программированием?
+
+## Несколько потоков
+
+* Например, может ли конвейер генераторов быть разделен на несколько потоков?
+* Да, если вы связываете их через объект очереди `Queue`
+
+## Генераторы и очереди
+
+* Подать сгенерированную последовательность в очередь
+```
+# genqueue.py
+def sendto_queue(source, thequeue):
+    for item in source:
+        thequeue.put(item)
+    thequeue.put(StopIteration)
+```
+* Генерировать элементы, полученные из очереди
+```
+def genfrom_queue(thequeue):
+    while True:
+    item = thequeue.get()
+    if item is StopIteration:
+        break
+    yield item
+```
+* Примечание: `StopIteration` используется в качестве маркера останова
 
 http://www.dabeaz.com/generators/Generators.pdf
 
