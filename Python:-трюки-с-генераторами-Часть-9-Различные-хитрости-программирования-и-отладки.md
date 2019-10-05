@@ -137,8 +137,34 @@ Traceback (most recent call last):
 ValueError: generator already executing
 ```
 * Точно так же не вызывайте `.close()` из обработчиков сигналов
+* Единственный способ внешнего отключения генератора -- использовать флаг или какой-то другой способ проверки
+```py
+def follow(thefile,shutdown=None):
+    thefile.seek(0, os.SEEK_END)
+    while True:
+        if shutdown and shutdown.is_set():
+            break
+        line = thefile.readline()
+        if not line:
+            time.sleep(0.1)
+            continue
+        yield line
+```
+* Пример:
+```py
+import threading, signal
 
+shutdown = threading.Event()
+def sigusr1(signo,frame):
+    print("Closing it down")
+    shutdown.set()
+signal.signal(signal.SIGUSR1,sigusr1)
 
+lines = follow(open("access-log"),shutdown)
+for line in lines:
+    print(line, end='')
+```
 
+[[Python: трюки с генераторами Часть 10 Разбор и печать]]
 
 
