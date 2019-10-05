@@ -83,6 +83,56 @@ Kaboom!
 ```
 * Не нужен дополнительный шаг `.send(None)`
 
+## Конвейерные сопрограммы
+
+* Сопрограммы также настраивают конвейер обработки\
+`--.send->[  ]--.send->[  ]--.send->[  ]--.send->[  ]`
+* Мы уже видели это в вещании
+
+## Вещание (повтор)
+
+* Потребляем генератор и отправляем данные множеству потребителей.
+```py
+def broadcast(source, consumers):
+    for item in source:
+        for c in consumers:
+            c.send(item)
+```
+* Обратите внимание на операцию `send()`
+* Потребители могут быть сопрограммами
+
+## Пример
+
+```py
+@consumer
+def find_404():
+    while True:
+    r = yield
+    if r['status'] == 404:
+        print(r['status'],r['datetime'],r['request'])
+
+@consumer
+def bytes_transferred():
+    total = 0
+    while True:
+        r = yield
+        total += r['bytes']
+        print("Total bytes", total)
+
+lines = follow(open("access-log"))
+log   = apache_log(lines)
+broadcast(log,[find_404(),bytes_transferred()])
+```
+
+## Обсуждение
+
+* В последнем примере несколько потребителей
+* Тем не менее, не было нитей
+* Дальнейшее исследование в этом направлении может привести вас к кооперативной многозадачности, конкурентному программированию без использования потоков.
+* Но это тема совершенно другой статьи!
+
+[[Python: трюки с генераторами Заключение]]
+
 
 
 
