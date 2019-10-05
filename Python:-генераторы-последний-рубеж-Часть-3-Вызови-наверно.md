@@ -51,6 +51,38 @@ print('Got:', r)
 ```
 * Тем не менее, это блокирует вызывающую сторону
 
+* Кроме того, вы можете зарегистрировать обратный вызов
+```py
+def run():
+    fut = pool.submit(func, 2, 3)
+    fut.add_done_callback(result_handler)
+
+def result_handler(fut):
+    result = fut.result()
+    print('Got:', result)
+```
+* Срабатывает при завершении
+
+## Исключения
+```
+>>> fut = pool.submit(func, 2, 'Hello')
+>>> fut.result()
+Traceback (most recent call last):
+ File "<stdin>", line 1, in <module>
+ File "/usr/local/lib/python3.4/concurrent/futures/_base.py",
+line 395, in result
+ return self.__get_result()
+ File "/usr/local/lib/python3.4/concurrent/futures/_base.py",
+line 354, in __get_result
+ raise self._exception
+ File "/usr/local/lib/python3.4/concurrent/futures/thread.py",
+line 54, in run
+ result = self.fn(*self.args, **self.kwargs)
+ File "future2.py", line 6, in func
+ return x + y
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+>>> 
+```
 
 
 
