@@ -101,5 +101,35 @@ def genfrom_queue(thequeue):
 ```
 * Примечание: `StopIteration` используется в качестве маркера останова
 
+## Пример с потоками
+
+* функция потребителя
+```py
+# A consumer. Prints out 404 records.
+def print_r404(log_q):
+    log = genfrom_queue(log_q)
+    r404 = (r for r in log if r['status'] == 404)
+    for r in r404:
+        print(r['host'],r['datetime'],r['request'])
+```
+* Эта функция будет запущена в своем собственном потоке
+* Использование объекта `Queue` в качестве источника ввода
+* Запуск потребителя
+```py
+import threading, queue
+log_q = queue.Queue()
+r404_thr = threading.Thread(target=print_r404,args=(log_q,))
+r404_thr.start()
+```
+* Код, который кормит потребителя
+```py
+lines = follow(open("access-log"))
+log   = apache_log(lines)
+sendto_queue(log, log_q)
+```
+
+[[Python: трюки с генераторами Часть 8 Расширенная маршрутизация данных]]
+
+
 http://www.dabeaz.com/generators/Generators.pdf
 
