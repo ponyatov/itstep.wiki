@@ -46,5 +46,26 @@ log1  = follow(open("foo/access-log"))
 log2  = follow(open("bar/access-log"))
 lines = multiplex([log1,log2])
 ```
+* Нет способа опросить генератор
+* И только один цикл `for` выполняется одновременно
+* Вы можете мультиплексировать, если вы используете потоки, и вы используете инструменты, которые мы разработали до сих пор
+* Идея: кормить конвейер через очередь
 
+```py
+# genmulti.py
+import threading, queue
+from genqueue import genfrom_queue
+from gencat import gen_cat
+
+def multiplex(sources):
+    in_q = queue.Queue()
+    consumers = []
+    for src in sources:
+        thr = threading.Thread(target=sendto_queue,args=(src, in_q))
+        thr.start()
+        consumers.append(genfrom_queue(in_q))
+    return gen_cat(consumers)
+```
+
+* Примечание: это самый хитрый пример до сих пор ...
 
