@@ -21,3 +21,47 @@ start = time.time()
 ...
 end = time.time()
 ```
+* Это используется так часто, что вы увидите это везде!
+
+## Контекстные менеджеры
+
+* Выражение `with`
+```
+with open(filename) as f:
+    код
+    код
+    ...
+
+with lock:
+    код
+    код
+    ...
+```
+* Позволяет контролировать вход / выход блока кода
+* Типичное использование: все что указано на предыдущем слайде
+
+## Управление контекстом
+
+* Легко сделать собственный @contextmanager
+```py
+import time
+from contextlib import contextmanager
+@contextmanager
+def timethis(label):
+    start = time.time()
+    try:
+        yield
+    finally:
+        end = time.time()
+        print('%s: %0.3f' % (label, end-start)
+```
+* Этот менеджер контекста профилирует время выполнения блока выражений
+* Использование
+```py
+with timethis('counting'):
+    n = 1000000
+    while n > 0:
+        n -= 1
+```
+* Вывод\
+`counting: 0.023`
