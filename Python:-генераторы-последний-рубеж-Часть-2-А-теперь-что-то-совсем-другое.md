@@ -117,6 +117,25 @@ with Manager() as value:
    statements
    statements
 ```
+## Пример диспетчера контекста
+* Автоматически удаляемые временные каталоги
+```py
+import tempfile
+import shutil
+
+class tempdir(object):
+    def __enter__(self):
+        self.dirname = tempfile.mkdtemp()
+        return self.dirname
+    def __exit__(self, exc, val, tb):
+        shutil.rmtree(self.dirname)
+```
+* Использование
+```py
+with tempdir() as dirname:
+   ...
+```
+
 
 
 
