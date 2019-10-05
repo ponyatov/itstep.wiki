@@ -128,8 +128,32 @@ def generator():
 
 g = generator()
 next(g) # старт
-g.close() # возбуждает исключенгие GeneratorExit
+g.close() # возбуждает исключение GeneratorExit
 ```
+* возбуждает исключение `GeneratorExit` на `yield`
+* Единственное разрешенное действие -- `return`
+* Если исключение не перехватывается, генератор молча завершает работу
+
+## Возбуждение исключений
+
+* `gen.throw(typ [, val [,tb]])` бросает исключение
+```py
+def generator():
+ ...
+ try:
+ yield
+ except RuntimeError as e:
+ ...
+ ...
+ yield val
+
+g = generator()
+next(g) # Advance to yield
+val = g.throw(RuntimeError,
+ 'Broken')
+```
+* исключение попадает на `yield`
+* `throw()` возвращает следующее значение посланное `yield` (если оно указано)
 
 
 
