@@ -28,7 +28,7 @@ def gen_unpickle(infile):
 ## Отправитель / Получатель
 
 * Пример: отправитель
-```
+```py
 def sendto(source,addr):
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     s.connect(addr)
@@ -37,7 +37,7 @@ def sendto(source,addr):
     s.close()
 ```
 * Пример: получатель
-```
+```py
 def receivefrom(addr):
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -52,14 +52,14 @@ def receivefrom(addr):
 ## Пример использования
 
 * Пример: чтение строк журнала и парсинг в записи
-```
+```py
 # producer.py
 lines = follow(open("access-log"))
 log = apache_log(lines)
 sendto(log,("",15000))
 ```
 * Пример: прием журнала на другом компьютере
-```
+```py
 # consumer.py
 for r in receivefrom(("",15000)):
     print(r)
@@ -83,7 +83,7 @@ Procucer --> Consumer
 ## Генераторы и очереди
 
 * Подать сгенерированную последовательность в очередь
-```
+```py
 # genqueue.py
 def sendto_queue(source, thequeue):
     for item in source:
@@ -91,7 +91,7 @@ def sendto_queue(source, thequeue):
     thequeue.put(StopIteration)
 ```
 * Генерировать элементы, полученные из очереди
-```
+```py
 def genfrom_queue(thequeue):
     while True:
     item = thequeue.get()
