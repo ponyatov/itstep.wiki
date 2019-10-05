@@ -147,7 +147,23 @@ with tempdir() as dirname:
 * которые режут функцию пополам
 * Каждая половина отображается в методы менеджера контекста `__enter__` и `__exit__`
 * `yield` - это магия, которая делает это возможным
-
+  * класс-обёртка
+```
+class GeneratorCM(object):
+   def __init__(self, gen):
+      self.gen = gen
+   def __enter__(self):
+      ...
+   def __exit__(self, exc, val, tb):
+      ...
+```
+  * и декоратор
+```py
+def contextmanager(func):
+    def run(*args, **kwargs):
+        return GeneratorCM(func(*args, **kwargs))
+    return run
+```
 
 
 
