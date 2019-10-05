@@ -13,6 +13,7 @@
   * [[Python: трюки с генераторами Часть 6 Питание конвейера]]
   * [[Python: трюки с генераторами Часть 7 Расширение конвейера]]
   * [[Python: трюки с генераторами Часть 8 Расширенная маршрутизация данных]]
+  * [[Python: трюки с генераторами Часть 9 Различные хитрости программирования и отладки]]
 * [A Curious Course on Coroutines and Concurrency](http://www.dabeaz.com/coroutines/)
 * [Generators: The Final Frontier](http://www.dabeaz.com/finalgenerator/)
 
