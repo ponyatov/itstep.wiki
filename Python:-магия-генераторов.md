@@ -19,9 +19,9 @@
   * [[Python: трюки с генераторами Заключение]]
 * [A Curious Course on Coroutines and Concurrency](http://www.dabeaz.com/coroutines/)
   * [[Python: сопрограммы и параллелизм]]
-  * [[Python: генераторы последний рубеж Часть 1 Предварительные сведения Генераторы и сопрограммы]]
 * [Generators: The Final Frontier](http://www.dabeaz.com/finalgenerator/)
   * [[Python: генераторы последний рубеж]]
+  * [[Python: генераторы последний рубеж Часть 1 Предварительные сведения Генераторы и сопрограммы]]
 
 #### Yield Prolog на Python
 
