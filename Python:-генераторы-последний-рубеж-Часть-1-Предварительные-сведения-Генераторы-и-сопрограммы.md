@@ -111,6 +111,25 @@ g = generator()
 next(g) # необходимый стартовый вызов
 value = g.send(item)
 ```
+* Пробуждается на последнем `yield`, возвращает отправленное значение
+* Выполняется до следующего `yield` и отправляет значение
+
+## Закрытие генератора
+
+* `gen.close()` -- завершение генератора
+```py
+def generator():
+    ...
+    try:
+        yield
+    except GeneratorExit:
+        # Shutting down
+        ...
+
+g = generator()
+next(g) # старт
+g.close() # возбуждает исключенгие GeneratorExit
+```
 
 
 
