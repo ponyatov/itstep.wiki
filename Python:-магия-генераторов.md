@@ -18,6 +18,7 @@
   * [[Python: трюки с генераторами Часть 11 Сопрограммы]]
   * [[Python: трюки с генераторами Заключение]]
 * [A Curious Course on Coroutines and Concurrency](http://www.dabeaz.com/coroutines/)
+  * [[Python: сопрограммы и параллелизм]]
 * [Generators: The Final Frontier](http://www.dabeaz.com/finalgenerator/)
   * [[Python: генераторы последний рубеж]]
 
