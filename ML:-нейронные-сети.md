@@ -1,3 +1,3 @@
 ## ML: нейронные сети
-* Тарик Рашид **Создаем нейронную сеть**[PDF](https://palchevsky.ru/uploads/books/2.pdf)
+* Тарик Рашид **Создаем нейронную сеть** [pdf](https://palchevsky.ru/uploads/books/2.pdf)
   * https://www.ozon.ru/context/detail/id/141796497/
