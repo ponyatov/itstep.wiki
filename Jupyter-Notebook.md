@@ -29,3 +29,6 @@ $ jupyter notebook
 
 * https://h1ros.github.io/posts/introduction-to-graphviz-in-jupyter-notebook/
 
+## Интерактивные элементы в документе
+
+* https://towardsdatascience.com/interactive-controls-for-jupyter-notebooks-f5c94829aee6
