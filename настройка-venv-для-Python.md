@@ -2,7 +2,7 @@
 
 Для каждого проекта настраивается своя изолированная Python-среда, содержащая интерпретатор и сторонние библиотеки:
 
-```
+```sh
 $ cd ~/project
 $ python3 -m venv .
 $ . bin/activate
@@ -34,4 +34,19 @@ share/
 pyvenv.cfg
 ```
 
+```make
+.PHONY: venv install update requirements.txt
 
+venv:
+	python3 -m venv .
+	echo "run . bin/activate"
+
+install: update
+
+update:
+	pip install -U pip
+	pip install -U -r requirements.txt
+
+requirements.txt:
+	pip freeze | grep -v 0.0.0 > $@
+```
