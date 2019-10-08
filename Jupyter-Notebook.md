@@ -24,3 +24,8 @@ $ jupyter notebook
 
 * https://tproger.ru/translations/jupyter-notebook-python-3/
 * https://jakevdp.github.io/PythonDataScienceHandbook/01.05-ipython-and-shell-commands.html
+
+## Графы
+
+* https://h1ros.github.io/posts/introduction-to-graphviz-in-jupyter-notebook/
+
