@@ -1,0 +1,1 @@
+* https://tproger.ru/translations/jupyter-notebook-python-3/
