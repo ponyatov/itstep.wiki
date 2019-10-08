@@ -18,6 +18,7 @@
 
 ### Video
 
+* start with this: https://www.youtube.com/playlist?list=PLvwc2YT9MFOlPPexrsY-t7BNTdg2Vsx06
 * https://www.youtube.com/playlist?list=PLddc343N7YqjQQ7HAlWQqqnri7abCz9Lz
 
 ### Embedded
