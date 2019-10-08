@@ -23,3 +23,4 @@ $ jupyter notebook
 Команда открывает браузер, в котором автоматически отображается файловая структура проекта.
 
 * https://tproger.ru/translations/jupyter-notebook-python-3/
+* https://jakevdp.github.io/PythonDataScienceHandbook/01.05-ipython-and-shell-commands.html
