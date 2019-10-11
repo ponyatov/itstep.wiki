@@ -25,4 +25,4 @@ https://narimiran.github.io/nim-basics/
 
 Если вам нужна дополнительная помощь в понимании некоторых частей руководства или упражнений, вы всегда можете обратиться за помощью на [форум Nim](https://forum.nim-lang.org/), канал [Nim Gitter](https://gitter.im/nim-lang/Nim), их [сервер Discord](https://discordapp.com/invite/ezDFDw2) или IRC-канал Nim на freenode, #nim.
 
-[[Nim установка среды разработки]]
+[[Nim: установка среды разработки]]
