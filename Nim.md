@@ -10,6 +10,7 @@
 
 * https://narimiran.github.io/nim-basics/
   * [[Nim: основы языка]]
+    * [[Nim: установка среды разработки]]
 * official **Nim Tutorial**
   * https://nim-lang.org/docs/tut1.html
     * [[Nim: официальный учебник часть 1]]
