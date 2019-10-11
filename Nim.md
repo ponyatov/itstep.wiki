@@ -9,6 +9,7 @@
 ### Tutorials
 
 * https://narimiran.github.io/nim-basics/
+  * [[Nim: основы языка]]
 * official **Nim Tutorial**
   * https://nim-lang.org/docs/tut1.html
   * https://nim-lang.org/docs/tut2.html
