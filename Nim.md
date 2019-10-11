@@ -12,8 +12,11 @@
   * [[Nim: основы языка]]
 * official **Nim Tutorial**
   * https://nim-lang.org/docs/tut1.html
+    * [[Nim: официальный учебник часть 1]]
   * https://nim-lang.org/docs/tut2.html
+    * [[Nim: официальный учебник часть 2]]
   * https://nim-lang.org/docs/tut3.html
+    * [[Nim: официальный учебник часть 3]]
 * [Nim by Example](https://nim-by-example.github.io/)
 * book [Nim in Action](http://file.allitebooks.com/20180516/Nim%20in%20Action.pdf)
 
