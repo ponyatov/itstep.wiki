@@ -76,7 +76,7 @@ class Frame:
 print( Frame('Hello World') )
 ```
 
-    <__main__.Frame object at 0x7f4814d2a320>
+    <__main__.Frame object at 0x7fa2245f1358>
 
 
 **Каждый узел объектного графа -- универсальный контейнер данных.**
@@ -141,7 +141,7 @@ Frame('Hello World')
 
 
     
-    <frame:Hello World> @7f4814d2add8
+    <frame:Hello World> @7fa2245f1dd8
 
 
 
@@ -160,8 +160,8 @@ Frame(123),Frame('123') # .val назначаются разные типы, н�
 
 
     (
-     <frame:123> @7f4814d44128, 
-     <frame:123> @7f4814d44198)
+     <frame:123> @7fa224608048, 
+     <frame:123> @7fa2246080b8)
 
 
 
@@ -174,8 +174,8 @@ Frame(123),Frame(123) # два разных фрейма с одинаковым
 
 
     (
-     <frame:123> @7f4814d446a0, 
-     <frame:123> @7f4814d44710)
+     <frame:123> @7fa224608550, 
+     <frame:123> @7fa2246085c0)
 
 
 
@@ -213,9 +213,9 @@ print(hello)
 ```
 
     
-    <frame:Hello> @7f4814d44b00
-    	<frame:World> @7f4814d2aa90
-    	<frame:вершина стека> @7f4814d2ad68
+    <frame:Hello> @7fa224608b38
+    	<frame:World> @7fa224608ba8
+    	<frame:вершина стека> @7fa224608c18
 
 
 Оператор `//` или `.push()` добавляет правый операнд в левый, заталкивая его как в стек.\
@@ -229,12 +229,12 @@ print(hello['key'])
 ```
 
     
-    <frame:Hello> @7f4814d44b00
-    	key = <frame:that> @7f4814d47048
-    	<frame:World> @7f4814d2aa90
-    	<frame:вершина стека> @7f4814d2ad68
+    <frame:Hello> @7fa224608b38
+    	key = <frame:that> @7fa224608da0
+    	<frame:World> @7fa224608ba8
+    	<frame:вершина стека> @7fa224608c18
     
-    <frame:that> @7f4814d47048
+    <frame:that> @7fa224608da0
 
 
 Выражение `frame[key]` делает поиск в `frame` по ключу `key` в таблице слотов, и возвращает тот фрейм, на кооторый указывает соответствующий слот.
@@ -251,14 +251,14 @@ for i in hello.slot.keys(): print(i, type(i), hello[i].head(), type(hello[i].val
 ```
 
     
-    <frame:Hello> @7f4814d44b00
-    	123 = <frame:4.56> @7f4814d475c0
-    	key = <frame:that> @7f4814d47048
-    	<frame:World> @7f4814d2aa90
-    	<frame:вершина стека> @7f4814d2ad68 
+    <frame:Hello> @7fa224608b38
+    	123 = <frame:4.56> @7fa224590780
+    	key = <frame:that> @7fa224608da0
+    	<frame:World> @7fa224608ba8
+    	<frame:вершина стека> @7fa224608c18 
     
-    123 <class 'int'> <frame:4.56> @7f4814d475c0 <class 'float'>
-    key <class 'str'> <frame:that> @7f4814d47048 <class 'str'>
+    123 <class 'int'> <frame:4.56> @7fa224590780 <class 'float'>
+    key <class 'str'> <frame:that> @7fa224608da0 <class 'str'>
 
 
 
@@ -268,7 +268,7 @@ try:    hello['not_exists']
 except: print(sys.exc_info())              
 ```
 
-    (<class 'KeyError'>, KeyError('not_exists',), <traceback object at 0x7f4814d1d808>)
+    (<class 'KeyError'>, KeyError('not_exists',), <traceback object at 0x7fa2245f9848>)
 
 
 Попытка обращения к несуществующему слоту приводит к исключению `KeyError`
@@ -284,12 +284,12 @@ hello << hello
 
 
     
-    <frame:Hello> @7f4814d44b00
-    	123 = <frame:4.56> @7f4814d475c0
-    	key = <frame:that> @7f4814d47048
-    	Hello = <frame:Hello> @7f4814d44b00 _/
-    	<frame:World> @7f4814d2aa90
-    	<frame:вершина стека> @7f4814d2ad68
+    <frame:Hello> @7fa224608b38
+    	123 = <frame:4.56> @7fa224590780
+    	key = <frame:that> @7fa224608da0
+    	Hello = <frame:Hello> @7fa224608b38 _/
+    	<frame:World> @7fa224608ba8
+    	<frame:вершина стека> @7fa224608c18
 
 
 
@@ -368,7 +368,8 @@ hello.plot()
 
 
 ```python
-class Primitive(Frame): pass
+class Primitive(Frame):
+    def eval(self,ctx): ctx // self
 ```
 
 ### Строка
@@ -423,6 +424,108 @@ class Queue(Container): pass
 class Set(Container): pass
 ```
 
+# GOP: графо-ориентированное программирование
+
+https://www.quora.com/What-is-graph-oriented-programming/answer/Dmitry-Ponyatov
+
+
+
+Чтобы сделать систему программирования не использующую языки программирования, а только графы в памяти, мы должны реализовать в системе выполняемое подмножество объектов, которые
+* могут быть выполнены EDS-интерпрератором, и
+* могут модифицировать объектный граф системы так как нам нужно.
+
+
+```python
+class Active(Frame): pass
+```
+
+## Команды виртуальной машины
+
+Прежде всего нам нужен способ представить произвольный код на Python в виде фреймов:
+
+
+```python
+class Cmd(Active):
+    def __init__(self,F):
+        Active.__init__(self,F.__name__)
+        # заворачиваем Python-функцию в отдельное поле
+        self.fn = F
+    def eval(self,ctx):
+        self.fn(ctx)
+```
+
+Теперь мы можем заворачивать любую функцию с специальный тип фреймов:
+
+
+```python
+def BYE(ctx): print(BYE,'in context',ctx.head(),': system terminated') # ; sys.exit(0)
+print(Cmd(BYE))
+```
+
+    
+    <cmd:BYE> @7fa2245906a0
+
+
+
+```python
+print(Cmd(sys.exit), Cmd(lambda ctx:sys.exit(0)))
+```
+
+    
+    <cmd:exit> @7fa2246089b0 
+    <cmd:<lambda>> @7fa2245a81d0
+
+
+## Контекст выполнения
+
+При запуске любого выполняемого кода создается **контекст исполнения** -- структура данных, или область памяти компьютера, в которой исполняющийся **процесс** хранит информацию о своем текущем состоянии:
+* точку выполнения программы
+* стек: историю вызовов подпрограмм (функций), с адресами куда нужно сделать вызврат при завершении функции
+* указатель на таблицу ресурсов, выделенных процессу операционной системой
+
+В графовой машине
+* каждая команда тоже должна выполняться в контексте, переданном как параметр: цель каждой команды -- его модифицировать в зависимости от того, что конкретная команда должна сделать. 
+* контект тоже является особым типов графа -- фреймом. 
+
+Контекст предоставляет любой команде две области памяти:
+* **стек**, с которого команда получает параметры для своей работы, и на который кладет результат
+* **среду** (environment) которая связывает имена переменных с их значениями
+
+
+```python
+class VM(Active):
+    def __lshift__(self,F):
+        # умеет заворачивать Python-функцию через оператор <<
+        if callable(F): return self << Cmd(F)
+        else: return Frame.__lshift__(self,F)
+```
+
+
+```python
+# глобальный контекст
+vm = VM('metaL')
+
+# добавляем команду (имитации) завершения работы системы
+vm << BYE
+
+print(vm)
+```
+
+    
+    <vm:metaL> @7fa224590a58
+    	BYE = <cmd:BYE> @7fa224590278
+
+
+Для запуска команды делаем выборку из глобального контекста по имени, и передаем `vm` как контекст для команды:
+
+
+```python
+vm['BYE'].eval(vm)
+```
+
+    <function BYE at 0x7fa2245f5598> in context <vm:metaL> @7fa224590a58 : system terminated
+
+
 # Hello World для компиляторщика
 
 Для разработчиков языков программирования, "компиляторщиков", и программистов на функциональных языках аналогом программы HelloWorld является *рекурсивная функция Фибоначчи*:
@@ -472,7 +575,7 @@ fibonacci = Module("fibonacci") ; fibonacci
 
 
     
-    <module:fibonacci> @7f48144fa208
+    <module:fibonacci> @7fa2245a8160
 
 
 
@@ -498,9 +601,9 @@ fibonacci
 
 
     
-    <module:fibonacci> @7f48144fa208
-    	fib = <fn:fib> @7f48144e3d68
-    	_fib = <fn:_fib> @7f48144dbb00
+    <module:fibonacci> @7fa2245a8160
+    	fib = <fn:fib> @7fa2245b1a20
+    	_fib = <fn:_fib> @7fa2245b1ac8
 
 
 
@@ -515,9 +618,9 @@ void = Type('void') ; print(void)
 ```
 
     
-    <type:int> @7f4814d47a58
+    <type:int> @7fa2245b1cc0
     
-    <type:void> @7f4814d47dd8
+    <type:void> @7fa2245b1d30
 
 
 Для генерации кода из функций нам нужно указать какой тип они возвращают, и какие параметры принимают на вход:
@@ -537,7 +640,7 @@ fibonacci.plot()
 
 
 
-![svg](output_68_0.svg)
+![svg](output_86_0.svg)
 
 
 
@@ -558,7 +661,7 @@ fibonacci.plot()
 
 
 
-![svg](output_70_0.svg)
+![svg](output_88_0.svg)
 
 
 
@@ -600,6 +703,11 @@ Fn('main')
 
 
     
-    <fn:main> @7f48144fadd8
+    <fn:main> @7fa22460b278
 
 
+
+
+```python
+
+```
